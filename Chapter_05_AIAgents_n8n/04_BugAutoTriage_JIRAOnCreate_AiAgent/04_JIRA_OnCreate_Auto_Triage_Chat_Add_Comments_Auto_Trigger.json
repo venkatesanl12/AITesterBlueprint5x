@@ -1,0 +1,236 @@
+{
+  "name": "04_JIRA_Auto_Triage_Chat_Add_Comments_Auto_Trigger",
+  "nodes": [
+    {
+      "parameters": {
+        "events": [
+          "jira:issue_created"
+        ],
+        "additionalFields": {
+          "filter": "issuetype = Bug"
+        }
+      },
+      "id": "d5daf3f3-0114-40b9-92a1-ec48184bd7d5",
+      "name": "Jira Issue Created",
+      "type": "n8n-nodes-base.jiraTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "webhookId": "0d87bf0f-2a80-4da1-ad1a-fb17bd9dbaf7",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "IKdN3QBu3MeEANX0",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "={{ $json.issue.key }}",
+        "additionalFields": {}
+      },
+      "id": "d19460f2-03eb-4ba4-b5b3-7b1cac828687",
+      "name": "Get JIRA Defect",
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "IKdN3QBu3MeEANX0",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const f = $json.fields || {};\nconst adfToText = (n) => {\n  if (n === null || n === undefined) return '';\n  if (typeof n === 'string') return n;\n  if (Array.isArray(n)) return n.map(adfToText).join('');\n  let out = '';\n  if (n.type === 'text') out += n.text || '';\n  if (n.type === 'hardBreak') out += '\\n';\n  if (n.content) out += adfToText(n.content);\n  if (['paragraph', 'heading', 'listItem', 'codeBlock'].includes(n.type)) out += '\\n';\n  return out;\n};\nconst plain = (v) => {\n  if (v === null || v === undefined) return '';\n  if (typeof v === 'object' && !Array.isArray(v) && v.type === 'doc') return adfToText(v).trim();\n  if (typeof v === 'object') return String(v.value ?? v.name ?? '').trim();\n  return String(v).trim();\n};\nreturn {\n  json: {\n    issueKey: $json.key,\n    title: plain(f.summary),\n    summary: plain(f.summary),\n    description: plain(f.description),\n    environment: plain(f.environment),\n    severity: plain(f.customfield_10045),\n    priority: plain(f.priority),\n  },\n};"
+      },
+      "id": "1d008800-80a3-422b-a12a-f3cd5474399e",
+      "name": "Prepare Defect Fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=JIRA Defect: {{ $json.issueKey }}\nTitle: {{ $json.title || 'NOT PROVIDED' }}\nSummary: {{ $json.summary || 'NOT PROVIDED' }}\nDescription: {{ $json.description || 'NOT PROVIDED' }}\nEnvironment field: {{ $json.environment || 'NOT PROVIDED' }}\nSeverity: {{ $json.severity || 'NOT PROVIDED' }}\nPriority: {{ $json.priority || 'NOT PROVIDED' }}",
+        "options": {
+          "systemMessage": "You are a QA triage reviewer. You review one JIRA defect using ONLY the fields provided in the user message. Never invent, assume or infer facts that are not written in those fields.\n\nCheck whether these items are present and clear:\n1. Severity\n2. Priority\n3. Environment (the Environment field, or stated in the Description)\n4. Steps to reproduce (stated in the Description)\n5. Expected result (stated in the Description)\n6. Actual result (stated in the Description)\nAlso point out any other gap or problem in the Title, Summary or Description, for example vague wording, a Title that does not match the Description, or missing critical information. Only report gaps you can justify from the provided text.\n\nWrite the output as a plain-text JIRA comment for JIRA users, starting with the line \"Auto Triage Review:\". List each missing or unclear item on its own line starting with \"- \", and say briefly what information is needed. If an item is present and clear, do not list it as a gap. If there are no gaps, say that no gaps were found. Do not use markdown. Return only the comment text."
+        }
+      },
+      "id": "61d02003-5445-4017-9487-45565a639fd6",
+      "name": "Triage JIRA Defect",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        896,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "5b42f690-57eb-42cd-8bf0-224ee3a4fd21",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        976,
+        224
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "FVPfNfycx4kDZmjq",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "issueComment",
+        "issueKey": "={{ $('Prepare Defect Fields').item.json.issueKey }}",
+        "comment": "={{ $json.output }}",
+        "options": {}
+      },
+      "id": "1f212f55-7ba1-499a-bbd0-539237cf9b90",
+      "name": "Add Comment to JIRA",
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        0
+      ],
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "IKdN3QBu3MeEANX0",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "https://app.slack.com/client/T0BEN3Y1Z4Y/C0CP94T34UE",
+          "mode": "url"
+        },
+        "text": "=JIRA update completed for defect {{ $('Prepare Defect Fields').item.json.issueKey }}.\n\nTriage comment added:\n{{ $('Triage JIRA Defect').item.json.output }}",
+        "otherOptions": {}
+      },
+      "id": "4a7b666f-0328-45bd-9630-2a2eb4d6cadb",
+      "name": "Slack Confirmation",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1472,
+        0
+      ],
+      "webhookId": "3fc3a043-dd02-46cf-848f-8efc39cfa4f1",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "35GoTZ7Sba5Mvse5",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Jira Issue Created": {
+      "main": [
+        [
+          {
+            "node": "Get JIRA Defect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get JIRA Defect": {
+      "main": [
+        [
+          {
+            "node": "Prepare Defect Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Defect Fields": {
+      "main": [
+        [
+          {
+            "node": "Triage JIRA Defect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triage JIRA Defect": {
+      "main": [
+        [
+          {
+            "node": "Add Comment to JIRA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Triage JIRA Defect",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Comment to JIRA": {
+      "main": [
+        [
+          {
+            "node": "Slack Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "75a47ee7-5314-4d07-80c1-89cc5bcf516b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d7e286f3a1988695b3626d58743fcda51ebfe65d0b07c896b02a4c21963e0a19"
+  },
+  "nodeGroups": [],
+  "id": "kwb0mtVpR6Nf2XCq",
+  "tags": []
+}

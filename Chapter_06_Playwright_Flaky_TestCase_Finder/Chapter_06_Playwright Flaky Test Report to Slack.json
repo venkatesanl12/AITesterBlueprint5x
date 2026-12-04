@@ -1,0 +1,191 @@
+{
+  "name": "Playwright Flaky Test Report to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Playwright Flaky Test Report",
+        "formDescription": "Upload the 2 Playwright JSON reporter result files from two executions of the same suite.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Run 1 Results (JSON)",
+              "fieldType": "file",
+              "fieldName": "run1_results",
+              "multipleFiles": false,
+              "acceptFileTypes": ".json",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Run 2 Results (JSON)",
+              "fieldType": "file",
+              "fieldName": "run2_results",
+              "multipleFiles": false,
+              "acceptFileTypes": ".json",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Generate Flaky Report",
+          "path": "playwright-flaky-test-report",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Files received. The flaky test report will be posted to Slack shortly."
+            }
+          }
+        }
+      },
+      "id": "52cdb68f-7405-4648-89b1-279aa86321dd",
+      "name": "Upload Test Results",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        112
+      ],
+      "webhookId": "c1cd7ee3-3f38-4ecf-a280-22ca8e83812e"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst strip = (s) => String(s || '').replace(/\\u001b\\[[0-9;]*m/g, '').trim().slice(0, 400);\n\nasync function load(prop) {\n  const buf = await this.helpers.getBinaryDataBuffer(0, prop);\n  return JSON.parse(buf.toString('utf8'));\n}\n\nfunction flatten(report) {\n  const map = {};\n  const walk = (suite, titles) => {\n    const t = suite.title ? titles.concat([suite.title]) : titles;\n    for (const spec of (suite.specs || [])) {\n      for (const test of (spec.tests || [])) {\n        const results = test.results || [];\n        const last = results[results.length - 1] || {};\n        let status = 'SKIPPED';\n        if (last.status === 'passed') status = 'PASS';\n        else if (last.status === 'failed' || last.status === 'timedOut' || last.status === 'interrupted') status = 'FAIL';\n        const project = test.projectName || '';\n        const key = [spec.file || suite.file || '', t.concat([spec.title]).join(' > '), project].join(' | ');\n        map[key] = {\n          test: t.concat([spec.title]).join(' > '),\n          file: spec.file || suite.file || '',\n          project,\n          status,\n          attempts: results.length,\n          error: last.error ? strip(last.error.message) : '',\n        };\n      }\n    }\n    for (const child of (suite.suites || [])) walk(child, t);\n  };\n  for (const s of (report.suites || [])) walk(s, []);\n  return map;\n}\n\nconst r1 = flatten(await load.call(this, 'run1_results'));\nconst r2 = flatten(await load.call(this, 'run2_results'));\n\nconst flaky = [];\nconst stableFail = [];\nconst onlyRun1 = [];\nconst onlyRun2 = [];\nlet stablePass = 0;\nlet stableSkipped = 0;\n\nfor (const key of Object.keys(r1)) {\n  const a = r1[key];\n  const b = r2[key];\n  if (!b) { onlyRun1.push({ test: a.test, file: a.file, project: a.project, status: a.status }); continue; }\n  if (a.status === 'SKIPPED' || b.status === 'SKIPPED') { stableSkipped++; continue; }\n  if (a.status !== b.status) {\n    flaky.push({ test: a.test, file: a.file, project: a.project, run1: a.status, run2: b.status, run1Attempts: a.attempts, run2Attempts: b.attempts, failureError: a.status === 'FAIL' ? a.error : b.error });\n  } else if (a.status === 'PASS') {\n    stablePass++;\n  } else {\n    stableFail.push({ test: a.test, file: a.file, project: a.project, error: a.error });\n  }\n}\nfor (const key of Object.keys(r2)) {\n  if (!r1[key]) onlyRun2.push({ test: r2[key].test, file: r2[key].file, project: r2[key].project, status: r2[key].status });\n}\n\nconst common = flaky.length + stablePass + stableFail.length + stableSkipped;\nreturn [{ json: {\n  summary: { totalRun1: Object.keys(r1).length, totalRun2: Object.keys(r2).length, comparedTests: common, stablePass, stableFail: stableFail.length, flaky: flaky.length, skipped: stableSkipped, onlyInRun1: onlyRun1.length, onlyInRun2: onlyRun2.length },\n  flaky, stableFail, onlyInRun1: onlyRun1, onlyInRun2: onlyRun2,\n} }];\n"
+      },
+      "id": "d083b82e-d4a6-487a-aaf9-f7e3384a0c8a",
+      "name": "Parse and Match Runs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Compare result of two Playwright runs (already matched test by test). Data:\n{{ JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": "You are a QE analyst writing a Flaky Test Report for a Playwright automation suite. You receive JSON comparing Run 1 and Run 2 of the same suite. A test is FLAKY only if its final status differs between the two runs (PASS in one, FAIL in the other). Use only the data given; never invent tests, counts or errors.\n\nWrite the report in Slack mrkdwn (use *bold* with single asterisks, bullets with \"-\", no # headings, no tables). Sections, in order:\n1. *Flaky Test Report* title line.\n2. *Summary*: total tests in Run 1 and Run 2, compared tests, stable pass, stable fail, flaky, skipped, tests only in Run 1, tests only in Run 2.\n3. *Flaky Tests*: one bullet per flaky test: test name, file, project, Run 1 status vs Run 2 status, and the failure error message. If there are none, say \"No flaky tests detected\".\n4. *Likely Root Causes and Suggested Fixes*: for each flaky test, a short likely-cause guess based on its error message, clearly labelled as a hypothesis, plus a suggested fix. If the error gives no clue, say so.\n5. *Stable Failures*: list test names (these fail in both runs, so they are consistent failures, not flaky). Omit if none.\n6. *Only in one run*: list tests present in only one file. Omit if none.\nKeep it concise."
+        }
+      },
+      "id": "28c7b893-b551-4399-87db-bdc39ecac890",
+      "name": "Flaky Test Analyst",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "2399f147-4465-4d14-88a6-e5707e95643a",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        528,
+        336
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "FVPfNfycx4kDZmjq",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0CP94T34UE",
+          "mode": "list",
+          "cachedResultName": "aibluprint5x"
+        },
+        "text": "={{ $json.output }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": true
+        }
+      },
+      "id": "3360c5e6-237a-43a6-8d81-103a85598fc1",
+      "name": "Send Report to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        800,
+        112
+      ],
+      "webhookId": "94f68dee-0a64-4e9a-a5d8-101cdeabff9b",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "35GoTZ7Sba5Mvse5",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Upload Test Results": {
+      "main": [
+        [
+          {
+            "node": "Parse and Match Runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and Match Runs": {
+      "main": [
+        [
+          {
+            "node": "Flaky Test Analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flaky Test Analyst": {
+      "main": [
+        [
+          {
+            "node": "Send Report to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Flaky Test Analyst",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6bf09039-15d9-497f-b90c-3a67ccaa2e84",
+  "meta": {
+    "instanceId": "d7e286f3a1988695b3626d58743fcda51ebfe65d0b07c896b02a4c21963e0a19"
+  },
+  "nodeGroups": [],
+  "id": "332tuTVws0E58zxT",
+  "tags": []
+}

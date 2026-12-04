@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "vite build frontend --outDir dist --emptyOutDir && node backend/server.js"
+    "build": "vite build frontend --outDir dist --emptyOutDir",
+    "start": "npm run build && node backend/server.js"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

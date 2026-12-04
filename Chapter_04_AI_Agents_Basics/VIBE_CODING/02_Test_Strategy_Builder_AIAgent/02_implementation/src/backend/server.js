@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 
 const sourceDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const webDir = join(sourceDir, "frontend", "dist");
-const generatedDir = join(sourceDir, "generated");
-const templatePath = join(sourceDir, "template.md");
+const generatedDir = process.env.VERCEL ? join("/tmp", "ai-test-strategy-builder") : join(sourceDir, "generated");
+const templatePath = process.env.VERCEL ? join(process.cwd(), "template.md") : join(sourceDir, "template.md");
 const config = loadConfig();
 const port = Number(process.env.PORT || 4173);
 
@@ -167,6 +167,7 @@ async function handle(request, response) {
       jiraTokenConfigured: Boolean(config.jiraToken),
       groqConfigured: Boolean(config.groqKey && config.groqModel),
       groqModel: config.groqModel || "",
+      vercel: Boolean(process.env.VERCEL),
     });
   }
 
@@ -242,12 +243,16 @@ async function handle(request, response) {
   response.end(readFileSync(resolvedFile));
 }
 
-createServer((request, response) => {
-  handle(request, response).catch((error) => {
+export async function handler(request, response) {
+  return handle(request, response).catch((error) => {
     if (response.headersSent) return response.destroy();
     const status = error.status || 500;
     sendJson(response, status, { error: error.message || "An unexpected server error occurred." });
   });
-}).listen(port, "127.0.0.1", () => {
-  console.log(`AI Test Strategy Builder running at http://localhost:${port}`);
-});
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  createServer(handler).listen(port, "127.0.0.1", () => {
+    console.log(`AI Test Strategy Builder running at http://localhost:${port}`);
+  });
+}

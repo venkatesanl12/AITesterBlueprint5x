@@ -46,7 +46,12 @@ function App() {
       });
       setStrategy(result);
       download(result.markdown, result.filename);
-      setNotice({ type: "success", text: `Strategy saved in src/generated/${result.filename} and downloaded.` });
+      setNotice({
+        type: "success",
+        text: config?.vercel
+          ? "Strategy downloaded. The hosted server copy is temporary."
+          : `Strategy saved in src/generated/${result.filename} and downloaded.`,
+      });
     } catch (error) {
       setNotice({ type: "error", text: error.message });
     } finally {
@@ -111,7 +116,7 @@ function App() {
                   <button className="secondary-button" onClick={() => download(strategy.markdown, strategy.filename)}>Download .md <span>↓</span></button>
                 </div>
                 <pre className="markdown-preview">{strategy.markdown}</pre>
-                <div className="saved-path">Saved to <code>src/generated/{strategy.filename}</code></div>
+                {!config?.vercel && <div className="saved-path">Saved to <code>src/generated/{strategy.filename}</code></div>}
               </section>
             )}
 
@@ -145,7 +150,7 @@ function App() {
                 <button className="secondary-button wide" disabled={testing === "groq"} onClick={() => testConnection("groq")}>{testing === "groq" ? "Checking Groq…" : "Test Groq connection"} <span>→</span></button>
               </article>
             </div>
-            <p className="settings-hint">Connection values are read securely from the project’s <code>.env</code> file. Update them there and restart the app.</p>
+            <p className="settings-hint">{config?.vercel ? <>Connection values are read securely from Vercel’s environment settings. Update them there and redeploy.</> : <>Connection values are read securely from the project’s <code>.env</code> file. Update them there and restart the app.</>}</p>
           </section>
         )}
       </main>

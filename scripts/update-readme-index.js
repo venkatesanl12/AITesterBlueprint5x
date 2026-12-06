@@ -2,6 +2,7 @@
 /**
  * Refreshes the machine-maintained repository map in the root README.
  * Uses only tracked paths, so generated files and local secrets are excluded.
+ * Keep this script dependency-free so it runs on a standard GitHub runner.
  */
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");

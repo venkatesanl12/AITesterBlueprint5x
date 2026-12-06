@@ -71,4 +71,4 @@ give me the final RICEPOT_prompt all filled.
 deploy this project into vercel, i want the link to be ai-tester-blueprint5x-silk.vercel.app and you can add the .env variable in vercel itself
 
 
-https://ai-tester-blueprint5x-silk.vercel.app/
+https://vercel.com/venkat-qe

@@ -45,6 +45,7 @@ This index is refreshed by GitHub Actions from tracked repository files. Add a t
 - [VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/vercel.json](<Chapter_04_AI_Agents_Basics/VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/vercel.json>)
 - [VIBE_CODING/03_Test_Case_Creation_AIAgent/02_implementation/src/package.json](<Chapter_04_AI_Agents_Basics/VIBE_CODING/03_Test_Case_Creation_AIAgent/02_implementation/src/package.json>)
 - [VIBE_CODING/03_Test_Case_Creation_AIAgent/02_implementation/src/README.md](<Chapter_04_AI_Agents_Basics/VIBE_CODING/03_Test_Case_Creation_AIAgent/02_implementation/src/README.md>)
+- [VIBE_CODING/03_Test_Case_Creation_AIAgent/02_implementation/src/vercel.json](<Chapter_04_AI_Agents_Basics/VIBE_CODING/03_Test_Case_Creation_AIAgent/02_implementation/src/vercel.json>)
 
 </details>
 

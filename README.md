@@ -27,80 +27,80 @@ The repository is intended to help Quality Engineers explore practical applicati
 
 This index is refreshed by GitHub Actions from tracked repository files. Add a tracked project folder or a README.md, INDEX.md, package.json, or vercel.json file and the map will reflect it on the next qualifying push.
 
-### [Chapter_00_SKILL_basic]( <Chapter_00_SKILL_basic/>)
-- [00_basic_skills]( <Chapter_00_SKILL_basic/00_basic_skills/>)
-- [01_advance_skills]( <Chapter_00_SKILL_basic/01_advance_skills/>)
+### [Chapter_00_SKILL_basic](<Chapter_00_SKILL_basic/>)
+- [00_basic_skills](<Chapter_00_SKILL_basic/00_basic_skills/>)
+- [01_advance_skills](<Chapter_00_SKILL_basic/01_advance_skills/>)
 
-### [Chapter_04_AI_Agents_Basics]( <Chapter_04_AI_Agents_Basics/>)
-- [VIBE_CODING]( <Chapter_04_AI_Agents_Basics/VIBE_CODING/>)
-
-<details>
-<summary>Key documentation, configuration and workflow files</summary>
-
-- [VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/package.json]( <Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/package.json>)
-- [VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/README.md]( <Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/README.md>)
-- [VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/vercel.json]( <Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/vercel.json>)
-- [VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/package.json]( <Chapter_04_AI_Agents_Basics/VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/package.json>)
-- [VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/README.md]( <Chapter_04_AI_Agents_Basics/VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/README.md>)
-- [VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/vercel.json]( <Chapter_04_AI_Agents_Basics/VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/vercel.json>)
-
-</details>
-
-### [Chapter_05_AIAgents_n8n]( <Chapter_05_AIAgents_n8n/>)
-- [01_HelloWorldTest_AIAgent]( <Chapter_05_AIAgents_n8n/01_HelloWorldTest_AIAgent/>)
-- [02_CreateJIRABug_AIAgent]( <Chapter_05_AIAgents_n8n/02_CreateJIRABug_AIAgent/>)
-- [03_BugTriage_AIAgent]( <Chapter_05_AIAgents_n8n/03_BugTriage_AIAgent/>)
-- [04_BugAutoTriage_JIRAOnCreate_AiAgent]( <Chapter_05_AIAgents_n8n/04_BugAutoTriage_JIRAOnCreate_AiAgent/>)
-- [images]( <Chapter_05_AIAgents_n8n/images/>)
+### [Chapter_04_AI_Agents_Basics](<Chapter_04_AI_Agents_Basics/>)
+- [VIBE_CODING](<Chapter_04_AI_Agents_Basics/VIBE_CODING/>)
 
 <details>
 <summary>Key documentation, configuration and workflow files</summary>
 
-- [01_HelloWorldTest_AIAgent/01_HelloWorldTest_AIAgent.json]( <Chapter_05_AIAgents_n8n/01_HelloWorldTest_AIAgent/01_HelloWorldTest_AIAgent.json>)
-- [02_CreateJIRABug_AIAgent/02_CreateJIRABug_AIAgent.json]( <Chapter_05_AIAgents_n8n/02_CreateJIRABug_AIAgent/02_CreateJIRABug_AIAgent.json>)
-- [03_BugTriage_AIAgent/03_BugTriage_AIAgent.json]( <Chapter_05_AIAgents_n8n/03_BugTriage_AIAgent/03_BugTriage_AIAgent.json>)
-- [03_BugTriage_AIAgent/03_Jira Priority and Severity Updater.json]( <Chapter_05_AIAgents_n8n/03_BugTriage_AIAgent/03_Jira%20Priority%20and%20Severity%20Updater.json>)
-- [04_BugAutoTriage_JIRAOnCreate_AiAgent/04_JIRA_OnCreate_Auto_Triage_Chat_Add_Comments_Auto_Trigger.json]( <Chapter_05_AIAgents_n8n/04_BugAutoTriage_JIRAOnCreate_AiAgent/04_JIRA_OnCreate_Auto_Triage_Chat_Add_Comments_Auto_Trigger.json>)
+- [VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/package.json](<Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/package.json>)
+- [VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/README.md](<Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/README.md>)
+- [VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/vercel.json](<Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation/src/vercel.json>)
+- [VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/package.json](<Chapter_04_AI_Agents_Basics/VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/package.json>)
+- [VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/README.md](<Chapter_04_AI_Agents_Basics/VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/README.md>)
+- [VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/vercel.json](<Chapter_04_AI_Agents_Basics/VIBE_CODING/02_Test_Strategy_Builder_AIAgent/02_implementation/src/vercel.json>)
 
 </details>
 
-### [Chapter_06_Playwright_Flaky_TestCase_Finder]( <Chapter_06_Playwright_Flaky_TestCase_Finder/>)
-- [images]( <Chapter_06_Playwright_Flaky_TestCase_Finder/images/>)
+### [Chapter_05_AIAgents_n8n](<Chapter_05_AIAgents_n8n/>)
+- [01_HelloWorldTest_AIAgent](<Chapter_05_AIAgents_n8n/01_HelloWorldTest_AIAgent/>)
+- [02_CreateJIRABug_AIAgent](<Chapter_05_AIAgents_n8n/02_CreateJIRABug_AIAgent/>)
+- [03_BugTriage_AIAgent](<Chapter_05_AIAgents_n8n/03_BugTriage_AIAgent/>)
+- [04_BugAutoTriage_JIRAOnCreate_AiAgent](<Chapter_05_AIAgents_n8n/04_BugAutoTriage_JIRAOnCreate_AiAgent/>)
+- [images](<Chapter_05_AIAgents_n8n/images/>)
 
 <details>
 <summary>Key documentation, configuration and workflow files</summary>
 
-- [Chapter_06_Playwright Flaky Test Report to Slack.json]( <Chapter_06_Playwright_Flaky_TestCase_Finder/Chapter_06_Playwright%20Flaky%20Test%20Report%20to%20Slack.json>)
+- [01_HelloWorldTest_AIAgent/01_HelloWorldTest_AIAgent.json](<Chapter_05_AIAgents_n8n/01_HelloWorldTest_AIAgent/01_HelloWorldTest_AIAgent.json>)
+- [02_CreateJIRABug_AIAgent/02_CreateJIRABug_AIAgent.json](<Chapter_05_AIAgents_n8n/02_CreateJIRABug_AIAgent/02_CreateJIRABug_AIAgent.json>)
+- [03_BugTriage_AIAgent/03_BugTriage_AIAgent.json](<Chapter_05_AIAgents_n8n/03_BugTriage_AIAgent/03_BugTriage_AIAgent.json>)
+- [03_BugTriage_AIAgent/03_Jira Priority and Severity Updater.json](<Chapter_05_AIAgents_n8n/03_BugTriage_AIAgent/03_Jira%20Priority%20and%20Severity%20Updater.json>)
+- [04_BugAutoTriage_JIRAOnCreate_AiAgent/04_JIRA_OnCreate_Auto_Triage_Chat_Add_Comments_Auto_Trigger.json](<Chapter_05_AIAgents_n8n/04_BugAutoTriage_JIRAOnCreate_AiAgent/04_JIRA_OnCreate_Auto_Triage_Chat_Add_Comments_Auto_Trigger.json>)
 
 </details>
 
-### [Chapter02_Prompt_Engieering]( <Chapter02_Prompt_Engieering/>)
-- [RICE_SPOT]( <Chapter02_Prompt_Engieering/RICE_SPOT/>)
+### [Chapter_06_Playwright_Flaky_TestCase_Finder](<Chapter_06_Playwright_Flaky_TestCase_Finder/>)
+- [images](<Chapter_06_Playwright_Flaky_TestCase_Finder/images/>)
 
 <details>
 <summary>Key documentation, configuration and workflow files</summary>
 
-- [RICE_SPOT/PlayWrightFramework/package.json]( <Chapter02_Prompt_Engieering/RICE_SPOT/PlayWrightFramework/package.json>)
-- [RICE_SPOT/PlayWrightFramework/README.md]( <Chapter02_Prompt_Engieering/RICE_SPOT/PlayWrightFramework/README.md>)
-- [RICE_SPOT/SeleniumFramework/README.md]( <Chapter02_Prompt_Engieering/RICE_SPOT/SeleniumFramework/README.md>)
+- [Chapter_06_Playwright Flaky Test Report to Slack.json](<Chapter_06_Playwright_Flaky_TestCase_Finder/Chapter_06_Playwright%20Flaky%20Test%20Report%20to%20Slack.json>)
 
 </details>
 
-### [Chapter03_Prompt_Engineering_QA]( <Chapter03_Prompt_Engineering_QA/>)
-- [00_context-vwo]( <Chapter03_Prompt_Engineering_QA/00_context-vwo/>)
-- [01_reuse-templates-testing]( <Chapter03_Prompt_Engineering_QA/01_reuse-templates-testing/>)
-- [02_reuse-templates-bugs]( <Chapter03_Prompt_Engineering_QA/02_reuse-templates-bugs/>)
-- [03_reuse-templates-api]( <Chapter03_Prompt_Engineering_QA/03_reuse-templates-api/>)
-- [Task14Nov2026_QA_DailyTask]( <Chapter03_Prompt_Engineering_QA/Task14Nov2026_QA_DailyTask/>)
+### [Chapter02_Prompt_Engieering](<Chapter02_Prompt_Engieering/>)
+- [RICE_SPOT](<Chapter02_Prompt_Engieering/RICE_SPOT/>)
 
 <details>
 <summary>Key documentation, configuration and workflow files</summary>
 
-- [Task14Nov2026_QA_DailyTask/INDEX.md]( <Chapter03_Prompt_Engineering_QA/Task14Nov2026_QA_DailyTask/INDEX.md>)
+- [RICE_SPOT/PlayWrightFramework/package.json](<Chapter02_Prompt_Engieering/RICE_SPOT/PlayWrightFramework/package.json>)
+- [RICE_SPOT/PlayWrightFramework/README.md](<Chapter02_Prompt_Engieering/RICE_SPOT/PlayWrightFramework/README.md>)
+- [RICE_SPOT/SeleniumFramework/README.md](<Chapter02_Prompt_Engieering/RICE_SPOT/SeleniumFramework/README.md>)
 
 </details>
 
-### [output]( <output/>)
+### [Chapter03_Prompt_Engineering_QA](<Chapter03_Prompt_Engineering_QA/>)
+- [00_context-vwo](<Chapter03_Prompt_Engineering_QA/00_context-vwo/>)
+- [01_reuse-templates-testing](<Chapter03_Prompt_Engineering_QA/01_reuse-templates-testing/>)
+- [02_reuse-templates-bugs](<Chapter03_Prompt_Engineering_QA/02_reuse-templates-bugs/>)
+- [03_reuse-templates-api](<Chapter03_Prompt_Engineering_QA/03_reuse-templates-api/>)
+- [Task14Nov2026_QA_DailyTask](<Chapter03_Prompt_Engineering_QA/Task14Nov2026_QA_DailyTask/>)
+
+<details>
+<summary>Key documentation, configuration and workflow files</summary>
+
+- [Task14Nov2026_QA_DailyTask/INDEX.md](<Chapter03_Prompt_Engineering_QA/Task14Nov2026_QA_DailyTask/INDEX.md>)
+
+</details>
+
+### [output](<output/>)
 
 <!-- AUTO-README-INDEX:END -->
 

@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 
 const sourceDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const webDir = join(sourceDir, "frontend", "dist");
-const generatedDir = join(sourceDir, "generated");
+//const generatedDir = join(sourceDir, "generated");
+const generatedDir = "/tmp/generated";
 const templatePath = join(sourceDir, "../../01_plan/test-case-template.md");
 const envPath = join(sourceDir, "../../../../../.env");
 const config = loadConfig();

@@ -1,6 +1,8 @@
 node_modules/
 frontend/dist/
-generated/*.md
+*.md
 .env
 .env.*
 !.env.example
+
+

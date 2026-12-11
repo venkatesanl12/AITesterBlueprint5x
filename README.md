@@ -31,6 +31,8 @@ This index is refreshed by GitHub Actions from tracked repository files. Add a t
 - [00_basic_skills](<Chapter_00_SKILL_basic/00_basic_skills/>)
 - [01_advance_skills](<Chapter_00_SKILL_basic/01_advance_skills/>)
 
+### [Chapter_03.5_JobFit](<Chapter_03.5_JobFit/>)
+
 ### [Chapter_04_AI_Agents_Basics](<Chapter_04_AI_Agents_Basics/>)
 - [VIBE_CODING](<Chapter_04_AI_Agents_Basics/VIBE_CODING/>)
 

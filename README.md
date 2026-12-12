@@ -82,6 +82,7 @@ This index is refreshed by GitHub Actions from tracked repository files. Add a t
 ### [Chapter_07_PythonProgramming](<Chapter_07_PythonProgramming/>)
 - [ex_01_Pyhon_Basics_Py3.12](<Chapter_07_PythonProgramming/ex_01_Pyhon_Basics_Py3.12/>)
 - [ex_03_Keyword_Identifier](<Chapter_07_PythonProgramming/ex_03_Keyword_Identifier/>)
+- [ex_04_Literals](<Chapter_07_PythonProgramming/ex_04_Literals/>)
 
 ### [Chapter02_Prompt_Engieering](<Chapter02_Prompt_Engieering/>)
 - [RICE_SPOT](<Chapter02_Prompt_Engieering/RICE_SPOT/>)

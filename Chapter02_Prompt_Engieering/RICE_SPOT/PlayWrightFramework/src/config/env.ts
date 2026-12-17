@@ -1,4 +1,10 @@
-import 'dotenv/config';
+import { resolve } from 'node:path';
+
+import { config as loadEnv } from 'dotenv';
+
+import { FRAMEWORK_ROOT } from './paths';
+
+loadEnv({ path: resolve(FRAMEWORK_ROOT, '.env') });
 
 function positiveInteger(name: string, fallback: number): number {
   const rawValue = process.env[name];

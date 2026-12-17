@@ -1,3 +1,4 @@
 import { resolve } from 'node:path';
 
-export const AUTH_STATE_PATH = resolve(process.cwd(), 'playwright/.auth/user.json');
+export const FRAMEWORK_ROOT = resolve(__dirname, '../..');
+export const AUTH_STATE_PATH = resolve(FRAMEWORK_ROOT, 'playwright/.auth/user.json');

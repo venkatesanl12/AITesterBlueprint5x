@@ -1,5 +1,3 @@
-import 'dotenv/config';
-
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
